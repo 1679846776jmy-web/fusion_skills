@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fusion Proposal"
+  short_description: "Draft evidence-grounded fusion research proposals"
+  default_prompt: "Use $fusion-proposal to draft an evidence-grounded fusion research proposal from these materials."

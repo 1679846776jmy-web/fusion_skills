@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fusion Diagnostics"
+  short_description: "Calibrate, invert, and error-analyze fusion plasma diagnostics"
+  default_prompt: "Use $fusion-diagnostics to calibrate, invert, and propagate uncertainty for fusion diagnostic data (Thomson scattering, ECE, CXRS, bolometry, neutron, MSE, reflectometry, Langmuir probe)."

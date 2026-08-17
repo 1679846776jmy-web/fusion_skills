@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b2545"/>
+      <stop offset="100%" stop-color="#13315c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  <circle cx="1050" cy="80" r="180" fill="#0ea5e9" opacity="0.12"/>
+  <circle cx="120" cy="330" r="140" fill="#38bdf8" opacity="0.10"/>
+  <text x="600" y="180" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="76" font-weight="700" fill="#f8fafc" letter-spacing="2">Fusion Skills</text>
+  <text x="600" y="240" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="400" fill="#bae6fd">聚变领域科研 Skill 库</text>
+  <rect x="455" y="285" width="290" height="6" rx="3" fill="url(#accent)"/>
+  <text x="600" y="340" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#7dd3fc">Magnetic &amp; Inertial Confinement Fusion · 16 reusable skills</text>
+</svg>

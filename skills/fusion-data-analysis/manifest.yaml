@@ -1,0 +1,60 @@
+name: fusion-data-analysis
+version: 1.0.0
+description: >
+  Declarative manifest for the static/dynamic split of the fusion data-analysis
+  skill. SKILL.md uses this to decide which fragments to load for a given
+  analysis request. The main axis is analysis_type (equilibrium / profile /
+  transport / mhd-stability / edge-plasma), multi-valued because real requests
+  span modules. Shared terminology and parameter definitions are always loaded
+  from fusion-shared; deep references (G-file field layout, EFIT output spec,
+  power-balance arithmetic, TGLF/NEO comparison, OMFIT templates) load on demand.
+
+always_load:
+  # Shared definitions — single source of truth, never copied into this skill
+  - ../fusion-shared/core/terminology-ledger.md
+  - ../fusion-shared/core/parameter-definitions.md
+  # Skill-local core
+  - static/core/stance.md
+  - static/core/workflow.md
+
+axes:
+  analysis_type:
+    detect: |
+      Classify the request into one or more of the five analysis modules.
+      Use equilibrium when the task involves EFIT/LIUQE output parsing, G-EQDSK /
+      gfile reading, flux-surface geometry (ψ_N, ρ_tor, r/a, κ, δ), the safety
+      factor q-profile, magnetic shear s, or flux-coordinate mapping. Use profile
+      when it involves kinetic profiles T_e / T_i / n_e / rotation, profile
+      fitting (polynomial / tanh / mtanh / Gaussian), gradient scale lengths
+      R/L_T and R/L_n, or profile alignment and interpolation. Use transport when
+      it involves power balance, particle balance, stored energy W_MHD and τ_E,
+      effective diffusivities χ_eff / D_eff, or TGLF/NEO comparison. Use
+      mhd-stability when it involves m/n mode identification, ideal/resistive MHD
+      modes (tearing, NTM, sawtooth, kink, ballooning), no-wall/with-wall β_N
+      limits, RWM, or ELM stability classification. Use edge-plasma when it
+      involves H-mode/L-mode identification, the L-H transition, ELM frequency /
+      energy statistics, pedestal extraction, or SOL parameters. A request may
+      span several modules (multi: true) — e.g. a pedestal-gradient transport
+      study loads profile + transport + edge-plasma. OMFIT is not a fragment
+      value: it is a cross-cutting integration layer reached on demand through
+      references/omfit-workflow-templates.md.
+    values:
+      equilibrium:   static/fragments/equilibrium.md
+      profile:       static/fragments/profile.md
+      transport:     static/fragments/transport.md
+      mhd-stability: static/fragments/mhd-stability.md
+      edge-plasma:   static/fragments/edge-plasma.md
+    multi: true
+
+references:
+  on_demand:
+    - condition: interpreting EFIT/LIUQE output quantities, their names/units/provenance, or a specific reconstructed field (β_p, l_i, q_95, ψ, fpol, pprime …)
+      path: references/efit-output-spec.md
+    - condition: reading or writing a G-EQDSK file, its field-by-field layout, or reconciling a gfile against the shared data-formats spec
+      path: references/gfile-format.md
+    - condition: power-balance arithmetic, term-by-term definitions (P_ohm, P_aux, P_rad, dW/dt, P_loss), units, or closure pitfalls
+      path: references/power-balance-formula.md
+    - condition: comparing turbulent (TGLF) vs neoclassical (NEO) fluxes, their inputs/outputs, or validation criteria
+      path: references/tglf-neo-comparison.md
+    - condition: OMFIT module chaining, workflow templates, or data-passing conventions between OMFIT modules
+      path: references/omfit-workflow-templates.md

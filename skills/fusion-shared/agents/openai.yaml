@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fusion Shared"
+  short_description: "Shared fusion reference modules (not standalone)"
+  default_prompt: "Load the fusion-shared core or journal-format file referenced by the active fusion skill."

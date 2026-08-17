@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fusion Data"
+  short_description: "Draft bilingual-aware data statements and manage fusion data formats"
+  default_prompt: "Use $fusion-data to draft a Data Availability statement, repository plan, and FAIR checklist, or to manage IMAS/MDSplus/eqdsk fusion data."

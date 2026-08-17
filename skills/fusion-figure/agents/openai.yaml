@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fusion Figure"
+  short_description: "Create and audit submission-ready fusion scientific figures"
+  default_prompt: "Use $fusion-figure to create and audit a submission-ready fusion scientific figure from these data."

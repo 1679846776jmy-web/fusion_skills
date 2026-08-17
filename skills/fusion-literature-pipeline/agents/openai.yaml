@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fusion Literature Pipeline"
+  short_description: "Run scored literature discovery and reading pipelines"
+  default_prompt: "Use $fusion-literature-pipeline to build a scored literature discovery, reading, and archiving pipeline for this topic."

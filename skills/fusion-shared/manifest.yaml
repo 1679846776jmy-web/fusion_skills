@@ -1,0 +1,44 @@
+name: fusion-shared
+version: 1.0.0
+description: >
+  Declarative manifest for shared fusion reference modules. This package is not
+  a standalone workflow; installed fusion-* skills use it to load exact shared
+  core or journal-format files on demand.
+
+# Design note: never preload the whole shared package. Requesting skills should
+# load only the specific file listed below and then return to their own workflow,
+# output format, and QA rules.
+
+always_load: []
+
+core:
+  on_demand:
+    - condition: fusion bilingual terminology, symbol/spelling conventions, or the canonical form of a plasma term (H-mode, ELM, SOL, pedestal, q_95, β_N, T_e …) is needed
+      path: core/terminology-ledger.md
+    - condition: physical constants, unit conventions (eV, Tesla, m^-3, MW/m^2), or conversion factors are needed
+      path: core/physics-constants.md
+    - condition: a standard plasma parameter definition (β_N, q_95, τ_E, nτ, T_i, Q_DD, Q_DT, Greenwald density limit …) must be pinned down before analysis or writing
+      path: core/parameter-definitions.md
+    - condition: fusion data formats (eqdsk/G-file, MDSplus, IDS/IMAS, HDF5/NetCDF) or their field conventions are involved
+      path: core/data-formats.md
+    - condition: machine parameters, geometry, or operational limits of EAST, DIII-D, NSTX, KSTAR, W7-X, JET, ITER, or CFETR are needed
+      path: core/machine-database.md
+    - condition: auditing a manuscript for accumulated drift — terminology/unit/number variants, inconsistent symbols, undefined abbreviations, claims contradicted by tables/figures
+      path: core/consistency-sweep.md
+
+journal_formats:
+  on_demand:
+    - condition: formatting, initial-submission readiness, or stage-aware checking for Nuclear Fusion (IAEA)
+      path: journal-formats/nuclear-fusion.md
+    - condition: formatting or checking output for Plasma Physics and Controlled Fusion (IOP)
+      path: journal-formats/ppcf.md
+    - condition: formatting or checking output for Physics of Plasmas (AIP)
+      path: journal-formats/pop.md
+    - condition: formatting or checking output for Fusion Engineering and Design (Elsevier)
+      path: journal-formats/fed.md
+    - condition: formatting or checking output for Plasma Science and Technology
+      path: journal-formats/pst.md
+    - condition: formatting or checking output for Nuclear Materials and Energy
+      path: journal-formats/nme.md
+    - condition: formatting or checking output for Fusion Science and Technology
+      path: journal-formats/fst.md

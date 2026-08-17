@@ -1,0 +1,58 @@
+name: fusion-diagnostics
+version: 1.0.0
+description: >
+  Declarative manifest for the static/dynamic split. SKILL.md uses this to
+  decide which diagnostic fragment(s) to load for a fusion-diagnostics
+  calibration / inversion / uncertainty task.
+
+always_load:
+  # Shared layer — single source of truth for terminology, parameters, constants
+  - ../fusion-shared/core/terminology-ledger.md
+  - ../fusion-shared/core/parameter-definitions.md
+  - ../fusion-shared/core/physics-constants.md
+  # Skill-local core
+  - static/core/stance.md
+  - static/core/workflow.md
+
+axes:
+  diagnostic:
+    detect: |
+      Identify which diagnostic(s) the request concerns from the user's input —
+      the diagnostic name, its raw signal, or the physical quantity it measures.
+      A request may span more than one diagnostic (e.g. cross-checking T_e from
+      TS and ECE, validating n_e from reflectometry against Thomson scattering),
+      so select every value whose fragment would materially change the analysis.
+      Map by measurement rather than name where possible:
+        electron temperature/density from laser scattering        -> thomson-scattering
+        electron temperature from cyclotron emission, Te modes    -> ece
+        ion temperature / rotation / impurity density from CX     -> cxrs
+        radiated power, emissivity profile, Z_eff                 -> bolometry
+        neutron yield / DD-DT discrimination / fast-ion loss      -> neutron
+        pitch angle / q-profile / current / Er from Stark effect  -> mse
+        density profile / position / turbulence from microwaves   -> reflectometry
+        n_e / T_e / SOL / divertor from a probe I-V curve         -> langmuir-probe
+      Default: infer from the named diagnostic. If ambiguous and the choice
+      changes the analysis, ask one targeted question before loading.
+    values:
+      thomson-scattering: static/fragments/thomson-scattering.md
+      ece:                static/fragments/ece.md
+      cxrs:               static/fragments/cxrs.md
+      bolometry:          static/fragments/bolometry.md
+      neutron:            static/fragments/neutron.md
+      mse:                static/fragments/mse.md
+      reflectometry:      static/fragments/reflectometry.md
+      langmuir-probe:     static/fragments/langmuir-probe.md
+    multi: true
+
+references:
+  on_demand:
+    - condition: absolute vs relative calibration, calibration traceability, calibration drift, or standard light sources / neutron sources / electrical targets must be decided or reported
+      path: references/calibration-principles.md
+    - condition: an inversion step (Abel inversion, deconvolution, tomography, fit-based inversion, or regularization) is being chosen or implemented
+      path: references/inversion-methods.md
+    - condition: uncertainty must be propagated from calibration/signal to the physical quantity, systematic vs random error separated, or profile error bars produced
+      path: references/uncertainty-propagation.md
+    - condition: machine parameters (B_t, R_0, a) are needed to map frequency to position or to evaluate cutoff / cyclotron-resonance conditions
+      path: ../fusion-shared/core/machine-database.md
+    - condition: raw-signal access (MDSplus tree, HDF5/NetCDF, IMAS/IDS) or (shot, time) + calibration_version metadata conventions are involved
+      path: ../fusion-shared/core/data-formats.md

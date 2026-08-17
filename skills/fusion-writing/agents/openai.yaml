@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fusion Writing"
+  short_description: "Draft fusion-domain manuscripts and initial-submission materials"
+  default_prompt: "Use $fusion-writing to draft a fusion-domain manuscript section or initial-submission package from these materials."

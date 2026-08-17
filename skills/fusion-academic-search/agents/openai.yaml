@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fusion Academic Search"
+  short_description: "Search and verify scholarly and fusion-domain literature across sources"
+  default_prompt: "Use $fusion-academic-search to search for relevant literature and verify every citation across independent sources."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fusion Experiment Log"
+  short_description: "Turn discharge notes and media into structured shot logs"
+  default_prompt: "Use $fusion-experiment-log to turn these notes and media into a structured discharge log."

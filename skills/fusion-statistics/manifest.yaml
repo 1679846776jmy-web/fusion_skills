@@ -1,0 +1,37 @@
+name: fusion-statistics
+version: 1.2.0
+description: >
+  Declarative manifest for the statistics-reporting workflow. SKILL.md uses
+  this to keep the always-needed reporting rules small while loading specialized
+  statistical risk checklists only when the manuscript section, figure legend,
+  or reviewer comment requires them.
+
+# Design note: fusion-statistics is a conservative reporting/audit skill. The
+# default path always needs source hierarchy and minimum reporting requirements,
+# but heavier risk catalogs should stay on demand so a simple Statistical
+# analysis rewrite does not load every checklist.
+
+always_load:
+  - references/source-basis.md
+  - references/statistical-reporting.md
+
+references:
+  on_demand:
+    - condition: target is the flagship fusion journal Nuclear Fusion, or the user requests an exact flagship-journal statistical submission/readiness audit
+      path: references/fusion-article-requirements.md
+    - condition: the analysis averages over multiple discharges ("shots") of the same scenario, or a reviewer challenges single-shot generalizability or outlier-shot exclusion
+      path: references/shot-to-shot-variability.md
+    - condition: the manuscript averages over similar discharges, event-triggered (ELM/sawtooth/L-H) ensembles, or needs time alignment and error-bar conventions for ensembles
+      path: references/ensemble-averaging.md
+    - condition: diagnostic measurement uncertainty must be propagated — calibration error, Abel inversion error, or least-squares fit error into profiles and derived quantities
+      path: references/diagnostic-uncertainty.md
+    - condition: radial profiles (T_e, T_i, n_e, rotation) are fitted with polynomial, tanh, or Gaussian functions and fit residuals, confidence intervals, pedestal parameters, or R/L_T gradient errors must be reported
+      path: references/profile-fit-errors.md
+    - condition: nested data, pseudoreplication, repeated measures, many comparisons, correlations, regressions, outliers, small samples, or overstrong p-value language
+      path: references/common-failure-modes.md
+    - condition: checking figure legends, panel-level n, error bars, stars, box/violin plots, source-data notes, or statistical annotations
+      path: references/figure-statistics.md
+    - condition: final audit QA, severity labeling, reviewer-risk summary, or response-to-reviewer drafting
+      path: references/reviewer-checklist.md
+    - condition: the same statistic is reported in more than one place, or interval terminology is in question — one metric at two precisions across table and text, SD/Std and similar abbreviation drift, confidence interval used where prediction interval is meant, and overlapping error bars described as outperformance
+      path: ../fusion-shared/core/consistency-sweep.md

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fusion Polishing"
+  short_description: "Polish fusion academic prose while preserving factual meaning"
+  default_prompt: "Use $fusion-polishing to revise this passage into concise fusion-domain academic English without changing its factual meaning."

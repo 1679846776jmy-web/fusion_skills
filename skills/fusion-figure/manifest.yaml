@@ -1,0 +1,94 @@
+name: fusion-figure
+version: 2.4.0
+description: >
+  Declarative manifest for the static/dynamic split of fusion-figure. SKILL.md
+  uses this to decide which fragments to load for a given figure request. The
+  main axis is the plotting backend (Python or R). Fusion-specific figure-type
+  guidance, eqdsk/plasma Python tooling, and the fusion Python quick-start are
+  available on demand.
+
+always_load:
+  # Skill-local core (figure does not use the prose-oriented fusion-shared layer)
+  - static/core/contract.md
+  - static/core/stance.md
+
+routes:
+  openrouter_image_generation:
+    detect: |
+      Use this route only when the user explicitly asks for OpenRouter, GPT
+      Image 2, image-generation API output, AI-generated paper schematics,
+      graphical abstracts, concept illustrations, or mechanism diagrams. This
+      route skips the Python/R backend gate because it generates a raster/vector
+      image draft through an external image API rather than plotting data.
+    reference: references/openrouter-image-generation.md
+    script: scripts/generate_openrouter_schematic.py
+
+preference:
+  backend_script: scripts/fusion_figure_backend.py
+  config_env: FUSION_FIGURE_CONFIG
+  default_config: ~/.config/fusion-skills/fusion-figure.json
+  behavior: |
+    For plotting tasks, first honor an explicit Python/R choice, then a clearly
+    language-specific input workflow, then the saved preference returned by the
+    backend script. If none exists, ask the user once and save the answer.
+
+axes:
+  backend:
+    detect: |
+      BLOCKING GATE WITH PERSISTED PREFERENCE. Determine the plotting backend
+      from an explicit user choice, a clearly language-specific input
+      file/workflow, or the saved preference returned by
+      scripts/fusion_figure_backend.py get. If no saved preference exists, ask
+      exactly one concise question — "Python or R? I will remember this as your
+      default." — and stop. Save the answer with the backend preference script
+      before proceeding. Only recommend a backend when the user explicitly asks
+      you to choose; in that case use references/backend-selection.md, state the
+      reason, save the selected backend, then proceed. Once selected, the
+      backend is exclusive for all drawing, previewing, exporting, and visual QA.
+    values:
+      python:  static/fragments/backend/python.md
+      r:       static/fragments/backend/r.md
+    multi: false
+
+references:
+  on_demand:
+    - condition: convert a user request into core conclusion, evidence hierarchy, panel map, and review-risk checks
+      path: references/figure-contract.md
+    - condition: user has not chosen Python/R, asks for a recommendation, or a mixed Python/R workflow is possible
+      path: references/backend-selection.md
+    - condition: user chooses R or provides R scripts/templates/data
+      path: references/r-workflow.md
+    - condition: adapt a user-provided or private R template collection without exposing source paths
+      path: references/r-template-index.md
+    - condition: reuse or adapt a bundled example, plotting script, preview image, or user-provided template against new data
+      path: references/asset-adaptation.md
+    - condition: before final delivery, revision package, rendered PDF text audit, panel-by-panel visual QA, microscopy/blot figure, or journal-specific audit
+      path: references/qa-contract.md
+    - condition: target is the flagship journal Nature, or exact initial-versus-production main/Extended Data figure and legend requirements are needed
+      path: references/nature-article-requirements.md
+    - condition: fusion figure types are involved — flux-surface/equilibrium plots, radial profiles, time traces, stability diagrams, H-mode transition plots, divertor heat-flux plots, or neutron-yield plots
+      path: references/fusion-figure-types.md
+    - condition: reading eqdsk/G-file, flux-surface geometry, or plasma-specific matplotlib (omfit_eqdsk, freegs, MDSplus) is involved
+      path: references/fusion-python-tools.md
+    - condition: backend is Python and the figure is fusion-domain plasma work (flux surfaces, profiles, time traces, divertor, neutron yield) — load the fusion Python quick-start
+      path: static/fragments/backend/fusion-python.md
+    - condition: typography, color theory, layout rationale, export policy
+      path: references/design-theory.md
+    - condition: Python PALETTE, helper function signatures, validation rules
+      path: references/api.md
+    - condition: "Python layout patterns: hero panels, legend-only axes, dark image plates, asymmetric layouts"
+      path: references/common-patterns.md
+    - condition: "real Nature page archetypes: schematic-led composites, dark image plates, clinical triptychs, asymmetric hero layouts"
+      path: references/nature-2026-observations.md
+    - condition: "OpenRouter/GPT Image 2 route: AI-generated graphical abstracts, mechanism diagrams, paper schematics, or concept illustrations"
+      path: references/openrouter-image-generation.md
+    - condition: writing or auditing figure/table legend text — Fig. N | title, panel style, stats in legend, Source Data boilerplate, attribution; load the flagship Nature requirements too when that is the target journal
+      path: references/figure-legend-conventions.md
+    - condition: "end-to-end walkthroughs: bars, trends, heatmaps"
+      path: references/tutorials.md
+    - condition: "validated Python CSV templates: volcano, ROC, marker dot plot, marginal density, or paired plot"
+      path: references/template-catalog.md
+    - condition: "radar, 3D sphere, fill_between, scatter, ablation-line, probability/manifold concept patterns"
+      path: references/chart-types.md
+    - condition: third-party figures4papers demo lookup, copyright-aware reference use, or original pattern reimplementation
+      path: references/demos.md

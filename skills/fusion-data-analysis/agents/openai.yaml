@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fusion Data Analysis"
+  short_description: "Equilibrium, profile, transport, MHD, edge & OMFIT analysis"
+  default_prompt: "Use $fusion-data-analysis to analyze fusion plasma data: equilibrium (EFIT/LIUQE, G-EQDSK), kinetic profiles, transport/power balance, MHD stability, edge plasma, and OMFIT integration."

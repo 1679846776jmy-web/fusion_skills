@@ -1,0 +1,38 @@
+name: fusion-experiment-log
+version: 1.1.0
+description: >
+  Declarative manifest for the discharge-log workflow. SKILL.md uses this to
+  route raw images, voice transcripts, and text notes into standardized
+  Obsidian-compatible discharge logs while loading templates and examples only
+  when they are needed.
+
+# Design note: the core workflow is short and operational. The example log and
+# vault templates are supporting resources and should stay on demand so routine
+# discharge logging does not preload every sample document. Fusion field
+# conventions (shot/time, Ip/Bt, kappa/delta, LSN/USN/DN) are sourced from the
+# shared knowledge base (../fusion-shared/core/*.md).
+
+always_load:
+  - SKILL.md
+
+templates:
+  on_demand:
+    - condition: creating a new discharge log entry from notes, media, or console screenshots
+      path: templates/discharge-log.md
+    - condition: creating or refreshing the discharge index (shot list) dashboard for an experiment day or campaign
+      path: templates/shot-index.md
+    - condition: logging a disruption, VDE, runaway electron, MGI/SPI event, impurity event, or other abnormal discharge
+      path: templates/anomaly-log.md
+    - condition: setting up diagnostics configuration and calibration tracking (enabled diagnostics, calibration status, sampling rate)
+      path: templates/equipment-tracking.md
+
+references:
+  on_demand:
+    - condition: user needs a complete fusion discharge log example with full YAML frontmatter and body
+      path: references/example-discharge.md
+    - condition: fusion terminology, symbol spelling, or canonical plasma term form is needed
+      path: ../fusion-shared/core/terminology-ledger.md
+    - condition: a standard plasma parameter definition (Ip, Bt, κ, δ, β_N, q_95, n_GW …) must be pinned down
+      path: ../fusion-shared/core/parameter-definitions.md
+    - condition: machine parameters or operational limits of EAST, DIII-D, KSTAR, W7-X, JET, ITER, CFETR are needed
+      path: ../fusion-shared/core/machine-database.md

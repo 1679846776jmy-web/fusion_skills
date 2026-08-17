@@ -1,0 +1,143 @@
+name: fusion-writing
+version: 1.2.0
+description: >
+  Declarative manifest for the static/dynamic split of fusion-writing. SKILL.md
+  uses this to decide which fragments to load for a drafting, restructuring, or
+  initial-submission request in the fusion domain (tokamak/stellarator physics,
+  diagnostics, simulation, materials, and engineering).
+
+always_load:
+  # Shared layer — fusion terminology is the single source of truth
+  - ../fusion-shared/core/terminology-ledger.md
+  # Skill-local core
+  - static/core/stance.md
+  - static/core/workflow.md
+  - static/core/output-format.md
+
+axes:
+  task:
+    detect: |
+      Use submission-package when the user requests first-submission or
+      pre-submission materials such as an initial cover letter, title page,
+      highlights, author contributions, availability/declaration statements,
+      reviewer suggestions, or a complete submission checklist. Use manuscript
+      for manuscript sections and argument development. Revision correspondence
+      after an editor decision belongs to fusion-response, not this skill.
+    values:
+      manuscript:          static/fragments/task/manuscript.md
+      submission-package: static/fragments/task/submission-package.md
+    default: manuscript
+    multi: false
+
+  paper_type:
+    detect: |
+      Decide what kind of paper or section is being drafted. Default to research.
+      Use the user's stated framing first; fall back to inference from their
+      material. For fusion-domain work, prefer the four fusion paper types when
+      they fit: experimental (装置实验/放电数据), simulation (数值模拟/代码),
+      diagnostic (诊断开发/标定), material (聚变材料/PSI/氚). Otherwise map the
+      older taxonomy (mechanism/method/resource/device/model/clinical/materials/
+      computational/interdisciplinary) onto research/methods/hypothesis/
+      algorithmic/review.
+    values:
+      research:       static/fragments/paper_type/research.md
+      methods:        static/fragments/paper_type/methods.md
+      hypothesis:     static/fragments/paper_type/hypothesis.md
+      algorithmic:    static/fragments/paper_type/algorithmic.md
+      review:         static/fragments/paper_type/review.md
+      experimental:   static/fragments/paper_type/experimental.md
+      simulation:     static/fragments/paper_type/simulation.md
+      diagnostic:     static/fragments/paper_type/diagnostic.md
+      material:       static/fragments/paper_type/material.md
+    default: research
+    multi: false
+
+  section:
+    detect: |
+      Identify which section(s) the user wants drafted or rebuilt. The user
+      may name one or several. Ask before loading when ambiguous and load
+      cost matters. For an experimental fusion method/experimental-setup
+      section, prefer method-experimental (装置→诊断→放电选取→分析方法) over
+      the generic method fragment, or load both. Title and abstract often
+      need to be drafted last but planned early.
+    values:
+      abstract:            static/fragments/section/abstract.md
+      intro:               static/fragments/section/intro.md
+      related-work:        static/fragments/section/related-work.md
+      method:              static/fragments/section/method.md
+      method-experimental: static/fragments/section/method-experimental.md
+      experiments:         static/fragments/section/experiments.md
+      discussion:          static/fragments/section/discussion.md
+      conclusion:          static/fragments/section/conclusion.md
+      title:               static/fragments/section/title.md
+    multi: true
+
+  language:
+    detect: |
+      Detect the source language of the user's notes. Use zh-to-en when the
+      input is Chinese, mixed Chinese-English, or organized as Chinese lab
+      notes. Otherwise use en.
+    values:
+      en:             static/fragments/language/en.md
+      zh-to-en:       static/fragments/language/zh-to-en.md
+    default: en
+    multi: false
+
+  journal:
+    detect: |
+      For fusion-domain papers, use the fusion journal the user names:
+      nuclear-fusion (NF/IAEA), ppcf (PPCF/IOP), pop (PoP/AIP), fed (FED/
+      Elsevier), pst (PST/IOP), nme (NME/Elsevier), fst (FST/ANS). Use nature
+      only for the flagship journal Nature, nat-comms for Nature Communications,
+      and nature-family for other Nature Portfolio titles. Otherwise use generic.
+    values:
+      nuclear-fusion: ../fusion-shared/journal-formats/nuclear-fusion.md
+      ppcf:           ../fusion-shared/journal-formats/ppcf.md
+      pop:            ../fusion-shared/journal-formats/pop.md
+      fed:            ../fusion-shared/journal-formats/fed.md
+      pst:            ../fusion-shared/journal-formats/pst.md
+      nme:            ../fusion-shared/journal-formats/nme.md
+      fst:            ../fusion-shared/journal-formats/fst.md
+      nature:         static/fragments/journal/nature.md
+      nature-family:  static/fragments/journal/nature-family.md
+      nat-comms:      static/fragments/journal/nat-comms.md
+      generic:        static/fragments/journal/generic.md
+    default: generic
+    multi: false
+
+references:
+  on_demand:
+    - condition: needs section-level structure, argument order, or published-article patterns
+      path: references/article-architecture.md
+    - condition: genre-aware 2025 Nat Commun empirical structure, quantified connector/diction preferences, or research/review/perspective/comment/benchmark differences
+      path: references/nat-comms-2025-corpus.md
+    - condition: drafting/revising abstract; especially challenge-contribution forms
+      path: references/abstract.md
+    - condition: drafting/revising a Nature-family broad-audience summary paragraph or introduction opening
+      path: references/nature-summary-paragraph.md
+    - condition: drafting/revising introduction, task framing, technical challenge, contribution framing
+      path: references/introduction.md
+    - condition: rebuilding related work as topic synthesis
+      path: references/related-work.md
+    - condition: writing method sections, pipeline modules, module motivation, technical advantages
+      path: references/method.md
+    - condition: planning/writing experiments around baselines, ablations, metrics
+      path: references/experiments.md
+    - condition: writing a bounded conclusion with contribution, evidence, impact, limitation
+      path: references/conclusion.md
+    - condition: user asks whether a paragraph flows; use reverse outlining
+      path: references/paragraph-flow.md
+    - condition: final manuscript self-review, rejection-risk audit, claim-evidence alignment
+      path: references/paper-review.md
+    - condition: initial cover letter, title page, highlights, declarations, suggested reviewers, complete first-submission package, or submission-readiness audit
+      path: references/submission-package.md
+    - condition: auditing a draft for terminology/unit/number drift, undefined abbreviations, or claims contradicted by its own tables/figures
+      path: ../fusion-shared/core/consistency-sweep.md
+    - condition: physical constants, unit conventions (eV, Tesla, m^-3, MW/m^2), or conversion factors are needed
+      path: ../fusion-shared/core/physics-constants.md
+    - condition: a standard plasma parameter definition (β_N, q_95, τ_E, nτ, Q, Greenwald density limit …) must be pinned down before drafting
+      path: ../fusion-shared/core/parameter-definitions.md
+    - condition: deeper Chinese-author repair patterns beyond the language fragment
+      path: references/chinese-author-workflow.md
+    - condition: user wants concrete abstract/introduction/method examples
+      path: references/examples/index.md

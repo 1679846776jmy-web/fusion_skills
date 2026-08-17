@@ -1,0 +1,37 @@
+name: fusion-machine-ops
+version: 1.0.0
+description: >
+  装置运营与放电设计 (fusion machine operations & discharge design). Declarative manifest for
+  discharge design, operating-space mapping, disruption analysis/mitigation, and operational limits.
+  Machine parameters are never duplicated here — always load ../fusion-shared/core/machine-database.md.
+
+always_load:
+  - ../fusion-shared/core/terminology-ledger.md
+  - ../fusion-shared/core/parameter-definitions.md
+  - ../fusion-shared/core/machine-database.md
+  - static/core/stance.md
+  - static/core/workflow.md
+
+axes:
+  task:
+    detect: >
+      Classify the request by the dominant operational intent: discharge/scenario design
+      (放电设计/放电场景/L-mode/H-mode/advanced/hybrid scenario/位形/加热方案/密度目标),
+      operating-space mapping (运行空间/运行点/β_N/n/n_GW/q_95 vs I_p/P_aux vs n_e),
+      disruption analysis (破裂/破裂前兆/VDE/逃逸电子/MGI/SPI/破裂缓解),
+      or limits & safety boundaries (Greenwald/Troyon/Hugill/运行限制/安全边界).
+    multi: true
+    values:
+      discharge-design: static/fragments/discharge-design.md
+      operating-space: static/fragments/operating-space.md
+      disruption: static/fragments/disruption.md
+      limits: static/fragments/limits.md
+
+references:
+  on_demand:
+    - condition: a concrete discharge must be specified to parameter level (Ip/Bt/kappa/delta/heating/density_target/configuration with YAML)
+      path: references/scenario-templates.md
+    - condition: a disruption domain is reached or mitigation must be planned (MGI/SPI/vertical control/error-field correction/locked-mode detection)
+      path: references/disruption-mitigation.md
+    - condition: a machine must be selected or its parameters cross-checked against the shared database
+      path: references/machine-parameters.md

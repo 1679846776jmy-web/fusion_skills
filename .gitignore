@@ -1,0 +1,23 @@
+# Source reference skills (upstream nature-* skills, not part of this library)
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local config / secrets
+.env
+*.local
+config.local.toml
+
+# Node (for any MCP / tooling)
+node_modules/
