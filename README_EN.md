@@ -8,7 +8,7 @@
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-2ea44f"></a>
   <a href="#6-skill-index"><img alt="Skills" src="https://img.shields.io/badge/skills-16-0ea5e9"></a>
   <a href="README.md"><img alt="Language" src="https://img.shields.io/badge/language-中文%20%7C%20English-1f6feb"></a>
-  <a href="#5-installation"><img alt="Install" src="https://img.shields.io/badge/install-Claude%20Code%20%7C%20Codex%20%7C%20npx%20skills-111827"></a>
+  <a href="#5-installation"><img alt="Install" src="https://img.shields.io/badge/install-Claude%20Code%20%7C%20Codex%20%7C%20opencode%20%7C%20npx%20skills-111827"></a>
 </p>
 
 <p>
@@ -184,6 +184,36 @@ For other agents, keep a stable repo clone and create a lightweight subagent, sl
 1. Copy the full skill directory into your prompt library or project.
 2. Keep `SKILL.md`, `manifest.yaml`, `static/`, `references/`, scripts, assets, and the required `skills/fusion-shared/` files.
 3. Adjust frontmatter and body if your target agent has its own format.
+
+### 3.5 opencode installation
+
+`fusion_skills` `SKILL.md` frontmatter uses the `name` + `description` format that opencode discovers natively — no rewriting is required. Keep the full directory structure and install `fusion-shared` as a sibling, because skills load the shared knowledge base via `../fusion-shared/...` relative paths.
+
+Use the bundled installer:
+
+```bash
+git clone https://github.com/1679846776jmy-web/fusion_skills.git
+cd fusion_skills
+
+# list available skills
+./scripts/install_opencode.sh --list
+
+# install all skills globally (copied to ~/.config/opencode/skills/)
+./scripts/install_opencode.sh --global
+
+# install selected skills only (fusion-shared is installed automatically)
+./scripts/install_opencode.sh --skill fusion-data-analysis --skill fusion-diagnostics
+
+# install into a project's .opencode/skills/ (project level)
+./scripts/install_opencode.sh --project /path/to/your/repo
+
+# symlink instead of copy (local clone updates take effect immediately)
+./scripts/install_opencode.sh --symlink
+```
+
+Manual install also works: copy each `skills/fusion-<topic>/` directory into the opencode skills directory (global: `~/.config/opencode/skills/`, project: `<repo>/.opencode/skills/`) and keep `skills/fusion-shared/` as a sibling. **Do not copy `SKILL.md` alone** — skills depend on `references/`, `static/`, `manifest.yaml`, scripts, assets, and shared files.
+
+After installing, restart opencode (or start a new session) and the fusion skills appear in the skill list. `fusion-shared` is a support package: it shows up in the list but is loaded on demand by other `fusion-*` skills, not triggered standalone.
 
 ## 4. Tutorial
 
