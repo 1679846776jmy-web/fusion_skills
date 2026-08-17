@@ -8,7 +8,7 @@
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-2ea44f"></a>
   <a href="#6-技能索引"><img alt="Skills" src="https://img.shields.io/badge/skills-16-0ea5e9"></a>
   <a href="README_EN.md"><img alt="Language" src="https://img.shields.io/badge/language-中文%20%7C%20English-1f6feb"></a>
-  <a href="#5-安装"><img alt="Install" src="https://img.shields.io/badge/install-Claude%20Code%20%7C%20Codex%20%7C%20npx%20skills-111827"></a>
+  <a href="#5-安装"><img alt="Install" src="https://img.shields.io/badge/install-Claude%20Code%20%7C%20Codex%20%7C%20opencode%20%7C%20npx%20skills-111827"></a>
 </p>
 
 <p>
@@ -184,6 +184,36 @@ python -m pip install -r skills/fusion-academic-search/mcp-server/requirements.t
 1. 将完整技能目录复制到你的 prompt library 或项目中。
 2. 保留 `SKILL.md`、`manifest.yaml`、`static/`、`references/`、脚本、资产和需要的 `skills/fusion-shared/` 文件。
 3. 如目标 agent 有自己的格式要求，可调整 frontmatter 和正文结构。
+
+### 3.5 opencode 安装方式
+
+`fusion_skills` 的 `SKILL.md` frontmatter 使用 opencode 原生支持的 `name` + `description` 格式，无需改写即可被 opencode 的 skill 机制发现。安装时保持完整目录结构，并把 `fusion-shared` 作为同级目录一并安装（技能通过 `../fusion-shared/...` 相对路径加载共享知识库）。
+
+推荐使用仓库自带的安装脚本：
+
+```bash
+git clone https://github.com/1679846776jmy-web/fusion_skills.git
+cd fusion_skills
+
+# 查看可安装的技能清单
+./scripts/install_opencode.sh --list
+
+# 全局安装全部技能（复制到 ~/.config/opencode/skills/）
+./scripts/install_opencode.sh --global
+
+# 只安装部分技能（fusion-shared 会自动随装）
+./scripts/install_opencode.sh --skill fusion-data-analysis --skill fusion-diagnostics
+
+# 安装到某个项目的 .opencode/skills/（项目级）
+./scripts/install_opencode.sh --project /path/to/your/repo
+
+# 用软链接代替复制（本地 clone 更新后自动生效）
+./scripts/install_opencode.sh --symlink
+```
+
+也可以手工安装：把 `skills/fusion-<topic>/` 完整复制到 opencode 的 skills 目录（全局为 `~/.config/opencode/skills/`，项目级为 `<repo>/.opencode/skills/`），并保留 `skills/fusion-shared/` 作为同级目录。**不要只复制 `SKILL.md`**——技能依赖 `references/`、`static/`、`manifest.yaml`、脚本、资产和共享文件。
+
+安装后重启 opencode（或开启新会话），fusion 技能会出现在技能列表中；`fusion-shared` 是支持包，会在列表中出现但由其他 `fusion-*` 技能按需加载，不作为独立技能触发。
 
 ## 4. 使用教程
 

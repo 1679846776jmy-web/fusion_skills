@@ -42,13 +42,16 @@ def check_shared_refs(text):
 
     Only real link targets (markdown `](...)` hrefs) and bare paths are
     captured; link-text (`[...]`) is ignored, and wildcard/placeholder
-    strings (`*.md`, `<name>.md`) are dropped as non-paths.
+    strings (`*.md`, `<name>.md`) are dropped as non-paths. Trailing
+    sentence punctuation is stripped from bare-path matches so prose like
+    "...load ../fusion-shared/core/machine-database.md." resolves to the
+    real file instead of a false "dangling" error.
     """
     refs = set()
     refs.update(re.findall(r"\]\(\.\./fusion-shared/([^\s)]+)", text))
     bare = re.sub(r"\[[^\]]*\]\([^)]*\)", "", text)
     for m in re.findall(r"\.\./fusion-shared/([^\s`\"')\]]+)", bare):
-        refs.add(m)
+        refs.add(m.rstrip(".,;:!?。，；：！？"))
     return {r for r in refs if "*" not in r and "<" not in r and ">" not in r}
 
 
