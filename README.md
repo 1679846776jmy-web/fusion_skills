@@ -3,7 +3,7 @@
 # Fusion Skills
 
 **面向聚变（磁约束 / 惯性约束）科研的 Skill 库**
-
+联系作者：1679846776@qq.com
 <p>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-2ea44f"></a>
   <a href="#6-技能索引"><img alt="Skills" src="https://img.shields.io/badge/skills-16-0ea5e9"></a>
