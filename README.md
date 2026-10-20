@@ -1,3 +1,5 @@
+> **ARCHIVED 2026-10-19** — 本仓的 9 个独有 skill 已吸收进 `~/opt/copilot-agents/skills/`（唯一事实源），其余同名 skill 以主仓为准。本仓保留只读，不再新增功能或修复。
+
 ﻿<div align="center">
 
 # Fusion Skills

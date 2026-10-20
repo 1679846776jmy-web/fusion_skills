@@ -3,11 +3,27 @@
 
 Pure standard library — no numpy / MDSplus / OMFIT required.
 
-The parser reads the standard G-EQDSK layout (see ../references/gfile-format.md):
+The parser reads the standard G-EQDSK layout (see ../references/gfile-format.md).
+Two line-1/line-2 dimension layouts are accepted:
 
-    line 1  : 48-char identification string (shot/time/machine/version)
-    line 2  : nw, nh  (grid dimensions; optional trailing tokens ignored)
-    line 3  : rdim, zdim, rcentr, rleft, zmid
+    layout A (standard, e.g. EFIT):
+        line 1  : 48-char identification string + idum, nw, nh (I4 columns
+                  49-60, e.g. "   EFITD ...  3059  3 129 129")
+        line 2  : rdim, zdim, rcentr, rleft, zmid
+    layout B (bare header):
+        line 1  : 48-char identification string only
+        line 2  : nw, nh  (grid dimensions; optional trailing tokens ignored)
+        line 3  : rdim, zdim, rcentr, rleft, zmid
+
+    then    : rmaxis, zmaxis, psimag, psibry, bcentr
+              ip  (plasma current; optional trailing tokens ignored)
+              [optional DIII-D EFIT line: zmaxis, xdim, psibry, xlim, xlim2 —
+               auto-detected and skipped]
+              fpol(nw), pres(nw), ffprim(nw), pprime(nw),
+              psirz(nw*nh), qpsi(nw),
+              nbbbs, limitr,
+              boundary (R,Z) x nbbbs, limiter (R,Z) x limitr
+              (any trailing tokens after the limiter are ignored)
     line 4  : rmaxis, zmaxis, psimag, psibry, bcentr
     line 5  : ip  (plasma current; optional trailing tokens ignored)
     then    : fpol(nw), pres(nw), ffprim(nw), pprime(nw),
@@ -39,15 +55,57 @@ def read_geqdsk(path):
     p_edge, geom (approximate boundary geometry).
     """
     with open(path, "r", encoding="utf-8", errors="replace") as f:
-        header = f.readline().rstrip("\r\n")
-        nw, nh = _read_dims(f)
+        first = f.readline().rstrip("\r\n")
+        nw, nh, header = _read_dims(f, first)
         rdim, zdim, rcentr, rleft, zmid = _read_floats(f, 5)
         rmaxis, zmaxis, psimag, psibry, bcentr = _read_floats(f, 5)
         ip = _read_ip(f)
         rest = f.read()
 
     tokens = rest.split()
-    pos = [0]
+
+    # Locate nbbbs/limitr (the two integer tokens right after the profile
+    # blocks).  Some files (e.g. DIII-D EFIT) carry one extra 5-value line
+    # after the ip line (zmaxis, xdim, psibry, xlim, xlim2 per the STELLOPT
+    # read_eqdsk_mod reader), shifting every following block by 5 tokens;
+    # standard files have no such line.  Determine the shift from the token
+    # position of the nbbbs/limitr pair and skip accordingly.
+    base = 4 * nw + nw * nh + nw  # fpol + pres + ffprim + pprime + psirz + qpsi
+    offset = None
+    nbbbs = limitr = None
+    for i in range(len(tokens) - 1):
+        try:
+            cand_nbbbs = int(tokens[i])
+            cand_limitr = int(tokens[i + 1])
+        except ValueError:
+            continue
+        if cand_nbbbs <= 0 or cand_limitr <= 0:
+            continue
+        extra = i - base
+        if extra not in (0, 5):
+            continue
+        if i + 2 + 2 * cand_nbbbs + 2 * cand_limitr > len(tokens):
+            continue  # would overrun the file; not the real pair
+        if extra == 5:
+            # The skipped 5-value line is the DIII-D separatrix line whose
+            # third slot (psisep) equals psibry from the header.
+            try:
+                psisep = float(tokens[2])
+            except ValueError:
+                continue
+            if abs(psisep - psibry) > 1e-4 * max(1.0, abs(psibry)):
+                continue
+        offset = extra
+        nbbbs = cand_nbbbs
+        limitr = cand_limitr
+        break
+    if offset is None:
+        raise ValueError(
+            "could not locate nbbbs/limitr tokens in G-EQDSK file"
+            " (nw=%d, nh=%d, %d tokens after header)" % (nw, nh, len(tokens))
+        )
+
+    pos = [offset]
 
     def take(n, cast):
         if pos[0] + n > len(tokens):
@@ -99,14 +157,31 @@ def read_geqdsk(path):
     return g
 
 
-def _read_dims(f):
+def _read_dims(f, first_line=None):
+    """Return (nw, nh, header).
+
+    Standard G-EQDSK puts nw/nh at the end of line 1 (I4 columns 49-60 after
+    the 48-character identification string, e.g. ``... 3059  3 129 129``);
+    some files keep a bare header on line 1 and place nw/nh on line 2.
+    Both layouts are accepted.
+    """
+    header = first_line if first_line is not None else ""
+    if first_line is not None:
+        tail = first_line[48:].split()
+        if len(tail) >= 2:
+            try:
+                nw, nh = int(tail[-2]), int(tail[-1])
+                if nw > 0 and nh > 0:
+                    return nw, nh, first_line[:48].rstrip()
+            except ValueError:
+                pass  # not the line-1 layout; fall through to line 2
     while True:
         line = f.readline()
         if line == "":
             raise ValueError("unexpected EOF reading nw/nh")
         parts = line.split()
         if parts:
-            return int(parts[0]), int(parts[1])
+            return int(parts[0]), int(parts[1]), header
 
 
 def _read_floats(f, n):
